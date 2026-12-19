@@ -1,0 +1,9 @@
+requests
+python-dotenv
+pandas
+numpy
+pyarrow
+matplotlib
+jupyter
+nbconvert
+ipykernel

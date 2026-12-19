@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# Licensed raw market data: keep local, never commit or redistribute
+data/raw/
+data/processed/*.parquet
+outputs/figures/
+outputs/aapl_daily_diagnostics.csv
+outputs/download_log.csv
