@@ -27,7 +27,8 @@ and charts are built from `outputs/aapl_daily_metrics.csv`.
 **Full rebuild.** Create `.env` in the repository root with `EODHD_API_KEY=<your key>`, set
 `DOWNLOAD = True` in the first code cell and run all cells. The first run makes about 805
 requests (EODHD counts each as 10 API calls) and caches every response under `data/`; later
-runs read the cache and make no calls. `data_checks.ipynb` needs this cache and adds 39
-full-chain requests.
+runs read the cache and make no calls. `data_checks.ipynb` needs this cache and adds the
+full chain for 39 dates, one per month (97 requests for the 40 full chains, including
+2024-01-31).
 
 The option records are licensed by EODHD and aren't included in this repository.
