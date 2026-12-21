@@ -7,13 +7,11 @@ Daily 30-day ATM implied volatility, 30-day 25-delta skew and open interest for 
 
 | Path | What it is |
 |---|---|
-| `notebooks/aapl_options_analysis.ipynb` | The full workflow, executed, with charts and findings |
-| `metrics.py` | Metric calculations for one date's chain |
-| `download.py` | The download: one narrow request per trading date, plus monthly full chains |
-| `eodhd_cache.py` | Cached GET requests; the API key comes from `.env` and is never written out |
-| `article/article_code.py` | The article's code in one file |
-| `article/verify_article_code.py` | Checks `article_code.py` against the notebook's daily dataset |
-| `outputs/aapl_daily_metrics.csv` | Daily dataset, one row per trading date |
+| `notebooks/aapl_options_analysis.ipynb` | The whole analysis, top to bottom: download, daily dataset, checks and charts |
+| `notebooks/data_checks.ipynb` | The checks behind the method: `tradetime` vs observation date, daily requests vs full chains, OI reporting, incomplete dates, the wings check and one date worked by hand |
+| `outputs/aapl_daily_metrics.csv` | The processed daily dataset, one row per trading date |
+| `outputs/oi_example_2024-01-31.csv` | Missing-OI shares by maturity and moneyness on 2024-01-31 |
+| `outputs/figures/` | The charts, as 200 dpi PNGs |
 
 ## Running it
 
@@ -22,28 +20,14 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-Create `.env` with `EODHD_API_KEY=<your key>`, then:
+**From the processed CSV (no API key needed).** Open `notebooks/aapl_options_analysis.ipynb` and
+run all cells with `DOWNLOAD = False` (the default). Steps 1 to 6 are skipped, and the checks
+and charts are built from `outputs/aapl_daily_metrics.csv`.
 
-```
-.venv\Scripts\python download.py
-```
+**Full rebuild.** Create `.env` in the repository root with `EODHD_API_KEY=<your key>`, set
+`DOWNLOAD = True` in the first code cell and run all cells. The first run makes about 805
+requests (EODHD counts each as 10 API calls) and caches every response under `data/`; later
+runs read the cache and make no calls. `data_checks.ipynb` needs this cache and adds 39
+full-chain requests.
 
-The first run makes about 900 requests (each counts as 10 EODHD API calls) and caches every
-response in `data/raw/`; later runs read the cache. It writes the combined files to
-`data/processed/`. The option data is licensed by EODHD and isn't included in this repository,
-so you need your own API key.
-
-Then run the notebook from a fresh kernel, for example:
-
-```
-.venv\Scripts\python -m ipykernel install --sys-prefix --name eodhd-options
-.venv\Scripts\jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=eodhd-options notebooks/aapl_options_analysis.ipynb
-```
-
-The notebook reads only local files, so it needs no API key. A full run takes about five minutes.
-
-To check the article's code against the daily dataset:
-
-```
-.venv\Scripts\python article\verify_article_code.py
-```
+The option records are licensed by EODHD and aren't included in this repository.

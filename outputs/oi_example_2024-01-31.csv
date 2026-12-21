@@ -1,0 +1,12 @@
+,,call,put
+null OI % by maturity,0-7,8.6,29.3
+null OI % by maturity,8-30,9.2,29.9
+null OI % by maturity,31-60,19.1,42.6
+null OI % by maturity,61-90,0.0,35.6
+null OI % by maturity,91-365,3.8,30.1
+null OI % by maturity,>365,15.2,34.0
+put null OI % by strike/close,<0.80,,13.7
+put null OI % by strike/close,0.80-0.95,,2.2
+put null OI % by strike/close,0.95-1.05,,4.0
+put null OI % by strike/close,1.05-1.20,,15.6
+put null OI % by strike/close,>1.20,,84.4
