@@ -11,7 +11,8 @@ Daily 30-day ATM implied volatility, 30-day 25-delta skew and open interest for 
 | `notebooks/data_checks.ipynb` | The checks behind the method: `tradetime` vs observation date, daily requests vs full chains, OI reporting, incomplete dates, records the narrow request misses, the wings check and three dates worked by hand |
 | `outputs/aapl_daily_metrics.csv` | The processed daily dataset, one row per trading date |
 | `outputs/oi_example_2024-01-31.csv` | Missing-OI shares by maturity and moneyness on 2024-01-31 |
-| `outputs/figures/` | The charts, as 200 dpi PNGs |
+| `outputs/april_2025_oi_change.csv` | How OI in the measured universe changed from 2 to 8 April 2025: contracts that left, stayed and entered |
+| `outputs/figures/` | The charts and a view of the daily dataset, as PNGs |
 
 ## Running it
 
@@ -22,7 +23,8 @@ python -m venv .venv
 
 **From the processed CSV (no API key needed).** Open `notebooks/aapl_options_analysis.ipynb` and
 run all cells with `DOWNLOAD = False` (the default). Steps 1 to 6 are skipped, and the checks
-and charts are built from `outputs/aapl_daily_metrics.csv`.
+and charts are built from the CSV files in `outputs/`. This also holds if `data/` contains only
+part of the download: the notebook rebuilds from the cache only when every response is there.
 
 **Full rebuild.** Create `.env` in the repository root with `EODHD_API_KEY=<your key>`, set
 `DOWNLOAD = True` in the first code cell and run all cells. The first run makes about 805
