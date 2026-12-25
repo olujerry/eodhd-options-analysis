@@ -12,6 +12,8 @@ Daily 30-day ATM implied volatility, 30-day 25-delta skew and open interest for 
 | `outputs/aapl_daily_metrics.csv` | The processed daily dataset, one row per trading date |
 | `outputs/oi_example_2024-01-31.csv` | Missing-OI shares by maturity and moneyness on 2024-01-31 |
 | `outputs/april_2025_oi_change.csv` | How OI in the measured universe changed from April 2 to April 8, 2025: contracts that left, stayed and entered |
+| `outputs/atm_iv_example_2023-10-02.csv` | IVs at the two strikes around the close on 2023-10-02, used in the worked ATM IV example |
+| `outputs/january_expiration_oi.csv` | Share of measured OI in the January expiration on its first day in range, 2024 to 2027 |
 | `outputs/figures/` | The charts and a view of the daily dataset, as PNGs |
 
 ## Running it
